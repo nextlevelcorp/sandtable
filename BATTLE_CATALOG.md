@@ -1,6 +1,6 @@
 # Historical Battle Catalogue
 
-Long-term content register, not an MVP commitment.
+Long-term content register, not an MVP commitment. Only Cannae is in the MVP (`DECISIONS.md` D-003).
 
 ## Content record requirements
 Each battle should record ID/name, date/location, belligerents, context, commanders, source-supported force information, terrain, documented tactical sequence, outcome, primary/secondary sources, historiographical disagreements, learning objectives, game abstractions, uncertainties and review status.
@@ -27,4 +27,6 @@ Approximately 60 battles and 30 tactical/strategic principles. Expand only where
 - Review historical interpretation of encirclement.
 - Separate ancient narratives from modern scholarship.
 - Label gameplay abstractions.
-- Review briefing, map and AAR against cited sources.
+- Review briefing, map, Ghost Army keyframes and AAR against cited sources.
+- Candidate reading list (not yet verified at page level): Polybius, *Histories* 3.107–118; Livy, *Ab Urbe Condita* 22.40–52; A. Goldsworthy, *Cannae* (2001); G. Daly, *Cannae: The Experience of Battle in the Second Punic War* (2002).
+- Known contested topics to label: army sizes and losses, the battlefield's position relative to the Aufidus (Ofanto) river, the form and conduct of the Carthaginian centre.
