@@ -1,0 +1,171 @@
+{
+ "source": "car_inf_iberian_gemini.jpeg",
+ "root": [
+  385,
+  935
+ ],
+ "parts": [
+  {
+   "name": "legB_thigh",
+   "file": "car_inf_iberian_ai_legB_thigh.png",
+   "offset": [
+    389,
+    616
+   ],
+   "size": [
+    90,
+    153
+   ],
+   "pivot": [
+    432,
+    640
+   ],
+   "parent": "root",
+   "z": 0
+  },
+  {
+   "name": "legB_shin",
+   "file": "car_inf_iberian_ai_legB_shin.png",
+   "offset": [
+    392,
+    736
+   ],
+   "size": [
+    137,
+    179
+   ],
+   "pivot": [
+    430,
+    752
+   ],
+   "parent": "legB_thigh",
+   "z": 1
+  },
+  {
+   "name": "legA_thigh",
+   "file": "car_inf_iberian_ai_legA_thigh.png",
+   "offset": [
+    254,
+    604
+   ],
+   "size": [
+    107,
+    165
+   ],
+   "pivot": [
+    305,
+    630
+   ],
+   "parent": "root",
+   "z": 2
+  },
+  {
+   "name": "legA_shin",
+   "file": "car_inf_iberian_ai_legA_shin.png",
+   "offset": [
+    242,
+    736
+   ],
+   "size": [
+    112,
+    229
+   ],
+   "pivot": [
+    305,
+    752
+   ],
+   "parent": "legA_thigh",
+   "z": 3
+  },
+  {
+   "name": "torso",
+   "file": "car_inf_iberian_ai_torso.png",
+   "offset": [
+    207,
+    222
+   ],
+   "size": [
+    302,
+    463
+   ],
+   "pivot": [
+    370,
+    560
+   ],
+   "parent": "root",
+   "z": 4
+  },
+  {
+   "name": "shield",
+   "file": "car_inf_iberian_ai_shield.png",
+   "offset": [
+    427,
+    275
+   ],
+   "size": [
+    185,
+    394
+   ],
+   "pivot": [
+    492,
+    470
+   ],
+   "parent": "torso",
+   "z": 5
+  },
+  {
+   "name": "head",
+   "file": "car_inf_iberian_ai_head.png",
+   "offset": [
+    309,
+    66
+   ],
+   "size": [
+    145,
+    189
+   ],
+   "pivot": [
+    385,
+    240
+   ],
+   "parent": "torso",
+   "z": 6
+  },
+  {
+   "name": "arm_upper",
+   "file": "car_inf_iberian_ai_arm_upper.png",
+   "offset": [
+    209,
+    356
+   ],
+   "size": [
+    78,
+    115
+   ],
+   "pivot": [
+    250,
+    368
+   ],
+   "parent": "torso",
+   "z": 7
+  },
+  {
+   "name": "arm_fore",
+   "file": "car_inf_iberian_ai_arm_fore.png",
+   "offset": [
+    194,
+    444
+   ],
+   "size": [
+    335,
+    338
+   ],
+   "pivot": [
+    246,
+    455
+   ],
+   "parent": "arm_upper",
+   "z": 8
+  }
+ ]
+}
