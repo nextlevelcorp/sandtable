@@ -6,7 +6,7 @@ SANDTABLE lets players command formations in historically grounded battles, issu
 ## Current status (2026-12-08)
 - **Milestone M0** (foundation, documentation only). See `PROGRESS.md`.
 - No Godot project, code or assets yet. Nothing is playable.
-- Planned engine: Godot 4 stable (proposal: 4.7.x, see `DECISIONS.md` D-011), typed GDScript, Compatibility renderer.
+- Planned engine: Godot 4.7.x stable (`DECISIONS.md` D-011), typed GDScript, Compatibility renderer.
 
 ## Principles
 - Command formations, not individual soldiers.

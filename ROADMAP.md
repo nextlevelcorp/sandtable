@@ -8,11 +8,11 @@
 - **Depends on:** nothing.
 - **Accept when:** core docs agree with each other; Godot version, renderer and Web export mode proposed with sources; open decisions listed; Utku approves M1 scope.
 - **Risks:** docs drifting from reality; decisions made without approval.
-- **Effort:** 4–10 h (mostly done in this documentation pass; remaining: Utku review, decisions D-011/O-008).
+- **Effort:** 4–10 h (mostly done in this documentation pass; remaining: art production approach O-011).
 
 ## M1 — Visual and touch prototype
 - **Deliver:** minimal Godot project (no simulation rules yet); small battlefield patch; one infantry character with idle/walk/attack/retreat (rest of the states if art is ready); tap select, tap move, drag facing; pan/pinch zoom; landscape safe-area UI; single-threaded Web export on HTTPS; real iPhone Safari test report.
-- **Depends on:** M0 approval; hosting choice (O-008); first character reference + frames (art track).
+- **Depends on:** M0 approval; itch.io hosting (D-019); first character reference + frames (art track).
 - **Accept when:** on a real iPhone in Safari a user can select, move and turn a unit by touch; text and silhouettes are readable; FPS, load time and limitations are measured and written in `PROGRESS.md`.
 - **Risks:** Safari WebGL 2 issues; touch gesture conflicts with browser gestures; art consistency across frames; scale too small to read.
 - **Effort:** engineering 30–60 h; art 25–60 h (depends heavily on tool results and paint-over); testing 5–10 h.
@@ -26,7 +26,7 @@
 
 ## M3 — Cannae vertical slice
 - **Deliver:** source-reviewed Cannae scenario data; infantry and cavalry; basic AI; command chain + messenger delay in play; WEGO planning/resolution UI; win/lose; result screen; core visual battle experience (soldier sprites, dust, banners).
-- **Depends on:** M2; Cannae source review (O-006, O-015); Roman/Carthaginian infantry and cavalry art.
+- **Depends on:** M2; Cannae source review (O-006); Roman/Carthaginian infantry and cavalry art.
 - **Accept when:** a full battle can be played by touch from briefing to result; key orders and outcomes are inspectable; double envelopment is achievable but not guaranteed.
 - **Risks:** AI too weak/too scripted; readability with many formations on a phone; art volume.
 - **Effort:** engineering 60–110 h; art 60–150 h; historical research 15–30 h.

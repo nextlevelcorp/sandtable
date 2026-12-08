@@ -18,33 +18,27 @@ Last update: 2026-12-08. Do not silently convert an open question into an accept
 | D-013 | Tactics are evaluated separately as attempted / geometrically achieved / effective / decisive | Accepted | `GDD.md` §4.2 |
 | D-014 | Animation starts with 4 directions; 8 only after M1 evaluation | Accepted | `ART_BIBLE.md` §4 |
 | D-015 | Web export is single-threaded unless a later decision changes it | Accepted | Godot docs: preferred/default since 4.3, best on iOS |
+| D-011 | Godot **4.7.x stable** (4.7.2 on 2026-12-08); re-evaluate 4.8 only after it is stable, between milestones | Accepted 2026-12-08 (Utku) | 4.8 was rc2 on 2026-12-08 |
+| D-017 | **Compatibility** renderer on all targets | Accepted 2026-12-08 (Utku) | Only Web-capable renderer; visual parity |
+| D-018 | Player commands **Carthage** in the MVP | Accepted 2026-12-08 (Utku) | Learning goal is executing the double envelopment |
+| D-019 | iPhone/Web test hosting on **itch.io** (restricted/draft page), single-threaded HTML5 build | Accepted 2026-12-08 (Utku) | Was O-008 |
 | D-016 | MVP retention: retry, wordless ≤90 s opening puzzle, short quiz, simple spaced repetition; no energy timers, loot boxes or aggressive ads | Accepted | Later features in `GDD.md` §11 |
-
-## Proposed — waiting for Utku's approval
-| ID | Proposal | Rationale |
-|---|---|---|
-| D-011 | Use **Godot 4.7.x stable** (4.7.2 on 2026-12-08); re-evaluate 4.8 only after it is stable, between milestones | 4.7.2 is the newest stable on godotengine.org/download/archive; 4.8 is rc2 |
-| D-017 | Use the **Compatibility** renderer on all targets | Only Web-capable renderer; keeps visuals identical between Web tests and native |
-| D-018 | Player side in MVP is Carthage | Learning objective is executing the double envelopment (O-015) |
 
 ## Open decisions
 | ID | Question | Next step / recommendation |
 |---|---|---|
-| O-001 | Exact Godot version | See D-011; confirm with Utku |
 | O-002 | Camera angle, world scale, sprite scale | Decide from M1 prototype on iPhone |
 | O-003 | 4 vs 8 animation directions; E/W mirroring allowed? | Prototype 4, then evaluate |
 | O-004 | Simulation tick length and WEGO round window | Prototype in M2 |
 | O-005 | Command delay formula | Start simple (`SIM_MODEL.md`), tune |
 | O-006 | Cannae force composition and deployment | Historical source review |
 | O-007 | Scenario victory conditions | Proposal in `BATTLE_SPEC.md`; tune after playtest |
-| O-008 | HTTPS hosting for iPhone tests | Recommend itch.io restricted page or Cloudflare Pages; GitHub Pages needs a paid plan for a private repo (verify) |
 | O-009 | Mobile and Steam pricing | Validate demand in M5 |
 | O-010 | Replay/save depth in MVP | Keep minimal until core loop validates |
-| O-011 | Who produces art (Utku with image tools, freelance painter, mix) and budget | Needed before M1 art track |
+| O-011 | Who produces art (Utku with image tools, freelance painter, mix) and budget | Still open; needed before M1 art track |
 | O-012 | Is cross-platform bit-identical determinism required (e.g. for shared replays)? | Not for MVP; revisit with replay sharing |
 | O-013 | Data format: Godot `Resource` (.tres) vs JSON | Recommend typed `Resource` |
 | O-014 | Test framework: in-repo minimal runner vs GUT addon | Recommend in-repo runner first (no dependency) |
-| O-015 | Playable side(s) in MVP | See D-018 |
 | O-016 | Frame-by-frame sprite sheets vs 2D cut-out rig | Decide after first character in M1 |
 | O-017 | Language of in-game text (Turkish, English, both) and localisation from day one? | Recommend English + Turkish string tables from M3 |
 

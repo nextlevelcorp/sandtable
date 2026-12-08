@@ -16,7 +16,7 @@ Deterministic, testable battle simulation; strict separation of simulation, pres
 | C# on Web | Godot 4 C# projects cannot be exported to Web. | same page |
 | Mobile Web | Runs with caveats; native Android/iOS "will always perform better by a significant margin". | same page |
 
-Decision proposal (D-011, pending approval): develop on **Godot 4.7.x stable** (currently 4.7.2), **typed GDScript**, **Compatibility renderer** on every target for visual parity, **single-threaded Web export**. Re-evaluate upgrading to 4.8 only after it reaches stable and only between milestones.
+Accepted decisions D-011/D-017 (2026-12-08): develop on **Godot 4.7.x stable** (currently 4.7.2), **typed GDScript**, **Compatibility renderer** on every target for visual parity, **single-threaded Web export**. Re-evaluate upgrading to 4.8 only after it reaches stable and only between milestones.
 
 ## 3. Layers
 | Layer | Owns | Must not |
@@ -91,7 +91,7 @@ Phases: `BRIEFING → PLANNING → COMMIT → RESOLUTION → ROUND_REVIEW → (P
 
 ## 10. Web and iPhone Safari test strategy
 - Export: Web, Compatibility renderer, Thread Support **off** (single-threaded) — matches docs and avoids COOP/COEP.
-- Host on HTTPS from M1. Options (decide O-008): itch.io (HTML5 upload, private/restricted page), Cloudflare Pages or Netlify (free static HTTPS), GitHub Pages (the repo is private; Pages for private repos needs a paid plan — verify). Recommendation: itch.io restricted page for quick sharing, or Cloudflare Pages for a CI-friendly preview URL.
+- Host on HTTPS from M1 on **itch.io** (D-019): HTML5 upload to a restricted/draft project page. Verify itch.io's current HTML5 upload limits and page-visibility options before the first upload.
 - Test on a real iPhone in Safari each M1/M3 milestone: load time, FPS, touch gestures, safe area, audio unlock after first tap, memory/crash on reload, landscape rotation. Record device model, iOS version, Godot version and results in `PROGRESS.md`.
 - Do not assume Web performance equals native; native iOS/Android builds are validated in M6.
 

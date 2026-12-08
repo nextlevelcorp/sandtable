@@ -4,8 +4,7 @@
 
 ## Real repository state
 - No Godot project, no code, no scenes, no assets, no tests.
-- `main` contains only a placeholder `README.md`.
-- Documentation lives on feature branches awaiting review: PR #1 (`claude/project-thread-vf94m6`, starter pack) and the follow-up documentation pass (`claude/project-thread-d9krze`, stacked on PR #1).
+- Documentation merged to `main` from PR #1 (starter pack) and PR #2 (M0 documentation pass).
 - `CODEX.md` does not exist.
 
 ## M0 checklist
@@ -16,9 +15,10 @@
 - [x] Art direction, technical asset standards and pipeline documented (`ART_BIBLE.md`).
 - [x] Roadmap with deliverables, dependencies, acceptance criteria, risks and effort ranges (`ROADMAP.md`).
 - [x] Latest stable Godot version checked on official site: 4.7.2 (4.8 at rc2) — 2026-12-08.
-- [ ] Utku approves D-011 (Godot 4.7.x), D-017 (Compatibility renderer), D-018 (Carthage side).
-- [ ] Hosting for iPhone tests chosen (O-008).
-- [ ] Documentation PRs reviewed and merged by Utku.
+- [x] Utku approved D-011 (Godot 4.7.x), D-017 (Compatibility renderer), D-018 (Carthage side) — 2026-12-08.
+- [x] Hosting for iPhone tests chosen: itch.io (D-019) — 2026-12-08.
+- [ ] Art production approach decided (O-011).
+- [x] Documentation PRs #1 and #2 approved by Utku for merge — 2026-12-08.
 - [ ] M1 scope approved.
 
 ## Later milestones (none started)
