@@ -30,14 +30,14 @@
 - [x] HUD inside safe area with large buttons (hold, retreat, attack/hit/victory animation test); debug line shows FPS, zoom, view and safe area.
 - [x] Fixed-tick movement/facing simulation separated from presentation; 9 headless unit tests pass (incl. determinism).
 - [x] Single-threaded Web export builds; smoke-tested in headless Chromium with touch emulation (tap, drag, long press, pinch, buttons): no page errors. Software rendering, so FPS there is not meaningful.
-- [ ] Uploaded to itch.io (needs Utku's itch.io account).
-- [ ] Real iPhone Safari test (Utku): results table below.
+- [x] Web build reachable over HTTPS: GitHub Pages via CI (PR #4). itch.io upload (D-019) still optional.
+- [x] First real iPhone Safari test (Utku, 2026-12-09): results table below. Retest after fixes pending.
 - [ ] Utku reviews readability, controls and art scale; M1 accepted.
 
 ### iPhone Safari test results
 | Date | Device / iOS | Build | Load time | FPS (debug line) | Touch: tap / drag / long press / pinch | Safe area / notch | Notes |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | not yet tested |
+| 2026-12-09 | iPhone (model/iOS not recorded), Safari, GitHub Pages | PR #3 @ 64b5c39 | not measured | 60 | tap ✓ / drag not reported / long press ✓ / pinch ✓ (stops at max zoom 2.5) | Safari address + tab bar cover ~28% of height; side bars outside safe area | HUD panel covered a formation at the map's bottom edge → fixed: camera can scroll past the bottom by the panel height; max zoom 2.5 → 3.5; PWA enabled so "Add to Home Screen" opens fullscreen landscape. Retest needed. |
 
 ## Later milestones (none started)
 - [ ] Cannae historical source review completed.

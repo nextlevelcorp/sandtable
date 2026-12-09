@@ -93,6 +93,11 @@ func hide_context() -> void:
 	_context.visible = false
 
 
+## Height of the bottom panel plus its margin, in viewport px (for camera padding).
+func bottom_ui_height() -> float:
+	return get_viewport().get_visible_rect().size.y - _bottom.position.y
+
+
 func is_point_over_ui(screen_pos: Vector2) -> bool:
 	if _bottom.get_global_rect().has_point(screen_pos):
 		return true

@@ -98,6 +98,7 @@ func _process(delta: float) -> void:
 		v.update_view(alpha, delta)
 	if selected_id >= 0:
 		_hud.set_selection(state.get_formation(selected_id))
+	_camera.bottom_ui_px = _hud.bottom_ui_height()
 	var safe := _hud.safe_rect()
 	_hud.set_debug_text("FPS %d · zoom %.2f · tick %d\nview %dx%d · safe %d,%d %dx%d" % [
 		Engine.get_frames_per_second(), _camera.zoom.x, state.tick,
