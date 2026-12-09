@@ -1,0 +1,97 @@
+# Builds the Godot Web export (Compatibility renderer, single-threaded, D-017/D-019)
+# and deploys it to GitHub Pages for iPhone/browser testing.
+# - pull_request: import + headless tests + Web export only (no deploy).
+# - push to the M1 branch or main, or manual run: same build, then deploy to Pages.
+name: Web build -> GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - claude/project-thread-d9krze # M1 prototype branch (PR #3)
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2" # D-011: Godot 4.7.x stable
+  GODOT_RELEASE: "4.7.2-stable"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot editor and Web export templates
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot-bin
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_RELEASE }}-web-v1
+
+      - name: Download Godot and Web export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}"
+          mkdir -p ~/godot-bin
+          curl -fsSL -o /tmp/godot.zip "${base}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot-bin
+          mv ~/godot-bin/Godot_v${GODOT_RELEASE}_linux.x86_64 ~/godot-bin/godot
+          chmod +x ~/godot-bin/godot
+          # The .tpz is ~1.3 GB; keep only the Web templates in the cache.
+          curl -fsSL -o /tmp/templates.tpz "${base}/Godot_v${GODOT_RELEASE}_export_templates.tpz"
+          tpl=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$tpl"
+          unzip -q -j /tmp/templates.tpz 'templates/web*' 'templates/version.txt' -d "$tpl"
+          rm /tmp/templates.tpz /tmp/godot.zip
+          ls -la "$tpl"
+
+      - name: Import project
+        run: ~/godot-bin/godot --headless --path . --import
+
+      - name: Run headless simulation tests
+        run: |
+          set -o pipefail
+          ~/godot-bin/godot --headless --path . -s tests/run_tests.gd 2>&1 | tee /tmp/tests.log
+          grep -qE '^[0-9]+ passed, 0 failed$' /tmp/tests.log
+
+      - name: Export Web (release)
+        run: |
+          set -o pipefail
+          mkdir -p build/web
+          ~/godot-bin/godot --headless --path . --export-release "Web" build/web/index.html 2>&1 | tee /tmp/export.log
+          test -s build/web/index.html
+          test -s build/web/index.pck
+          test -s build/web/index.wasm
+          ls -la build/web
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
