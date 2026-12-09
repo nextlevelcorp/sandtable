@@ -1,6 +1,6 @@
 # Project Progress
 **Last update:** 2026-12-08  
-**Current milestone:** M1 — Visual and touch prototype (started 2026-12-08 with Utku's approval)
+**Current milestone:** M1 done (2026-12-09). Next: M2 — Simulation core, starts only with Utku's approval.
 
 ## Real repository state
 - M1 prototype on branch `claude/project-thread-d9krze` (PR pending review): Godot 4.7.2 project, placeholder art, touch controls, headless tests, Web export preset.
@@ -32,7 +32,7 @@
 - [x] Single-threaded Web export builds; smoke-tested in headless Chromium with touch emulation (tap, drag, long press, pinch, buttons): no page errors. Software rendering, so FPS there is not meaningful.
 - [x] Web build reachable over HTTPS: GitHub Pages via CI (PR #4). itch.io upload (D-019) still optional.
 - [x] First real iPhone Safari test (Utku, 2026-12-09): results table below. Retest after fixes pending.
-- [ ] Utku reviews readability, controls and art scale; M1 accepted.
+- [x] Utku accepted M1 and approved merging PR #3 (2026-12-09).
 
 ### iPhone Safari test results
 | Date | Device / iOS | Build | Load time | FPS (debug line) | Touch: tap / drag / long press / pinch | Safe area / notch | Notes |
