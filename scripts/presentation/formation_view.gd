@@ -28,6 +28,10 @@ var _soldiers: Array[AnimatedSprite2D] = []
 var _soldier_layer: Node2D
 var _action: StringName = &""
 var _time: float = 0.0
+## While the player drags to set facing: world start/end of the drag (presentation only).
+var facing_preview_active: bool = false
+var facing_preview_from: Vector2
+var facing_preview_to: Vector2
 var _overlay: Node2D  ## Drawn above soldiers: facing arrow, standard, selection.
 
 
@@ -186,3 +190,10 @@ func _draw_overlay() -> void:
 		var pennant := PackedVector2Array([pole_top, pole_top + Vector2(24, 9), pole_top + Vector2(0, 18)])
 		_overlay.draw_colored_polygon(pennant, base)
 		_overlay.draw_polyline(PackedVector2Array([pennant[0], pennant[1], pennant[2]]), SIDE_OUTLINES[side], 1.5, true)
+	if facing_preview_active:
+		var a := facing_preview_from - position
+		var b := facing_preview_to - position
+		var dir := (b - a).normalized()
+		_overlay.draw_line(a, b, Color(1, 0.95, 0.55, 0.95), 5.0, true)
+		var side_v := dir.orthogonal() * 14.0
+		_overlay.draw_colored_polygon(PackedVector2Array([b + dir * 18.0, b + side_v, b - side_v]), Color(1, 0.95, 0.55, 0.95))

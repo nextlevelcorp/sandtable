@@ -165,8 +165,13 @@ func _on_drag_started(screen_pos: Vector2) -> void:
 		_pan_drag_last = screen_pos
 
 
-func _on_drag_moved(screen_pos: Vector2, _start: Vector2) -> void:
-	if _panning:
+func _on_drag_moved(screen_pos: Vector2, start_pos: Vector2) -> void:
+	if _facing_drag_id >= 0:
+		var v := views[_facing_drag_id] as FormationView
+		v.facing_preview_active = true
+		v.facing_preview_from = _camera.screen_to_world(start_pos)
+		v.facing_preview_to = _camera.screen_to_world(screen_pos)
+	elif _panning:
 		_camera.pan_by_screen(screen_pos - _pan_drag_last)
 		_pan_drag_last = screen_pos
 
@@ -180,6 +185,8 @@ func _on_drag_ended(screen_pos: Vector2, start_pos: Vector2) -> void:
 			state.order_move(f.id, f.destination, angle)
 		else:
 			state.order_face(f.id, angle)
+	if _facing_drag_id >= 0:
+		(views[_facing_drag_id] as FormationView).facing_preview_active = false
 	_facing_drag_id = -1
 	_panning = false
 

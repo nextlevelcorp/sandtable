@@ -38,6 +38,7 @@
 | Date | Device / iOS | Build | Load time | FPS (debug line) | Touch: tap / drag / long press / pinch | Safe area / notch | Notes |
 |---|---|---|---|---|---|---|---|
 | 2026-12-09 | iPhone (model/iOS not recorded), Safari, GitHub Pages | PR #3 @ 64b5c39 | not measured | 60 | tap ✓ / drag not reported / long press ✓ / pinch ✓ (stops at max zoom 2.5) | Safari address + tab bar cover ~28% of height; side bars outside safe area | HUD panel covered a formation at the map's bottom edge → fixed: camera can scroll past the bottom by the panel height; max zoom 2.5 → 3.5; PWA enabled so "Add to Home Screen" opens fullscreen landscape. Retest needed. |
+| 2026-12-09 | same iPhone, Home Screen | d4b2af0 | ~7 s | — | tap select + tap move ✓; drag-to-turn not confirmed (no visual feedback while dragging → arrow preview added) | — | Soldiers readable when zoomed in. |
 
 ## Later milestones (none started)
 - [ ] Cannae historical source review completed.
