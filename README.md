@@ -4,8 +4,8 @@
 SANDTABLE lets players command formations in historically grounded battles, issue orders, watch both armies act simultaneously, and review their decisions against documented historical tactics. The goal is to teach tactical thinking, not fast clicking. Full vision: `GDD.md`.
 
 ## Current status (2026-12-08)
-- **Milestone M0** (foundation, documentation only). See `PROGRESS.md`.
-- No Godot project, code or assets yet. Nothing is playable.
+- **Milestone M1** (visual and touch prototype) in progress. See `PROGRESS.md`.
+- A small touch prototype exists: move and turn formations, camera, placeholder art. No combat or game rules yet.
 - Planned engine: Godot 4.7.x stable (`DECISIONS.md` D-011), typed GDScript, Compatibility renderer.
 
 ## Principles
@@ -23,7 +23,10 @@ Cannae only, teaching double envelopment. Malazgirt, Agincourt and the wider cat
 ## How to start
 1. Read `BASLA.md` (Turkish onboarding) or `CLAUDE.md` (working rules).
 2. Check `ROADMAP.md` for the current milestone and `DECISIONS.md` for open questions.
-3. When M1 is approved: install the Godot version in `DECISIONS.md` from https://godotengine.org/download/, then follow `ARCHITECTURE.md` §4 for project layout.
+3. Install Godot 4.7.x (standard, not .NET) from https://godotengine.org/download/ and open `project.godot`. Press Play; on desktop the mouse emulates touch, the wheel zooms.
+4. Tests: `godot --headless --path . --import` once, then `godot --headless --path . -s tests/run_tests.gd`.
+5. Web build: install the 4.7.x export templates, then `godot --headless --path . --export-release "Web" build/web/index.html`. Serve `build/web` over HTTPS (itch.io, D-019).
+6. Automatic Web build: `.github/workflows/web-pages.yml` imports, runs the headless tests and exports Web on every PR; pushes to `main` or the M1 branch also deploy to GitHub Pages (`https://nextlevelcorp.github.io/sandtable/`). Requires Settings → Pages → Source: GitHub Actions.
 
 ## Repository map
 - `CLAUDE.md` — persistent Claude Code instructions

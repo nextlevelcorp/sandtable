@@ -1,9 +1,10 @@
 # Project Progress
 **Last update:** 2026-12-08  
-**Current milestone:** M0 — Project and technical foundation (documentation only)
+**Current milestone:** M1 done (2026-12-09). Next: M2 — Simulation core, starts only with Utku's approval.
 
 ## Real repository state
-- No Godot project, no code, no scenes, no assets, no tests.
+- M1 prototype on branch `claude/project-thread-d9krze` (PR pending review): Godot 4.7.2 project, placeholder art, touch controls, headless tests, Web export preset.
+- No combat, morale, WEGO or AI yet (M2/M3).
 - Documentation merged to `main` from PR #1 (starter pack) and PR #2 (M0 documentation pass).
 - `CODEX.md` does not exist.
 
@@ -19,11 +20,27 @@
 - [x] Hosting for iPhone tests chosen: itch.io (D-019) — 2026-12-08.
 - [ ] Art production approach decided (O-011).
 - [x] Documentation PRs #1 and #2 approved by Utku for merge — 2026-12-08.
-- [ ] M1 scope approved.
+- [x] M1 started with Utku's approval (2026-12-08).
+
+## M1 checklist
+- [x] Godot 4.7.2 project: landscape, `canvas_items` + `expand`, Compatibility renderer, touch emulated from mouse on desktop.
+- [x] Placeholder battlefield (generated, not final art) and 2 Rome + 2 Carthage formations of 24 animated soldiers.
+- [x] Soldier sheets baked from the art-trial cut-out rig (Roman hastatus SE, Iberian): idle, walk, attack, hit, victory. Retreat = walk turned away. Only one direction (SE + mirror).
+- [x] Tap select, tap move, drag from formation = turn, drag from destination marker = final facing, long press = context menu, pinch/wheel zoom, one- and two-finger pan.
+- [x] HUD inside safe area with large buttons (hold, retreat, attack/hit/victory animation test); debug line shows FPS, zoom, view and safe area.
+- [x] Fixed-tick movement/facing simulation separated from presentation; 9 headless unit tests pass (incl. determinism).
+- [x] Single-threaded Web export builds; smoke-tested in headless Chromium with touch emulation (tap, drag, long press, pinch, buttons): no page errors. Software rendering, so FPS there is not meaningful.
+- [x] Web build reachable over HTTPS: GitHub Pages via CI (PR #4). itch.io upload (D-019) still optional.
+- [x] First real iPhone Safari test (Utku, 2026-12-09): results table below. Retest after fixes pending.
+- [x] Utku accepted M1 and approved merging PR #3 (2026-12-09).
+
+### iPhone Safari test results
+| Date | Device / iOS | Build | Load time | FPS (debug line) | Touch: tap / drag / long press / pinch | Safe area / notch | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-09 | iPhone (model/iOS not recorded), Safari, GitHub Pages | PR #3 @ 64b5c39 | not measured | 60 | tap ✓ / drag not reported / long press ✓ / pinch ✓ (stops at max zoom 2.5) | Safari address + tab bar cover ~28% of height; side bars outside safe area | HUD panel covered a formation at the map's bottom edge → fixed: camera can scroll past the bottom by the panel height; max zoom 2.5 → 3.5; PWA enabled so "Add to Home Screen" opens fullscreen landscape. Retest needed. |
+| 2026-12-09 | same iPhone, Home Screen | d4b2af0 | ~7 s | — | tap select + tap move ✓; drag-to-turn not confirmed (no visual feedback while dragging → arrow preview added) | — | Soldiers readable when zoomed in. |
 
 ## Later milestones (none started)
-- [ ] M1 Godot project and touch prototype verified.
-- [ ] Web export tested on a real iPhone in Safari.
 - [ ] Cannae historical source review completed.
 - [ ] Art prototype approved.
 - [ ] Simulation core implemented and tested.

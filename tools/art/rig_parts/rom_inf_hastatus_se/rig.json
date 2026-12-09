@@ -1,0 +1,171 @@
+{
+ "source": "rom_inf_hastatus_se_gemini.jpeg",
+ "root": [
+  410,
+  850
+ ],
+ "parts": [
+  {
+   "name": "legA_thigh",
+   "file": "rom_inf_hastatus_se_ai_legA_thigh.png",
+   "offset": [
+    334,
+    624
+   ],
+   "size": [
+    73,
+    93
+   ],
+   "pivot": [
+    370,
+    640
+   ],
+   "parent": "root",
+   "z": 0
+  },
+  {
+   "name": "legA_shin",
+   "file": "rom_inf_hastatus_se_ai_legA_shin.png",
+   "offset": [
+    316,
+    684
+   ],
+   "size": [
+    96,
+    128
+   ],
+   "pivot": [
+    372,
+    700
+   ],
+   "parent": "legA_thigh",
+   "z": 1
+  },
+  {
+   "name": "legB_thigh",
+   "file": "rom_inf_hastatus_se_ai_legB_thigh.png",
+   "offset": [
+    384,
+    624
+   ],
+   "size": [
+    68,
+    83
+   ],
+   "pivot": [
+    418,
+    640
+   ],
+   "parent": "root",
+   "z": 2
+  },
+  {
+   "name": "legB_shin",
+   "file": "rom_inf_hastatus_se_ai_legB_shin.png",
+   "offset": [
+    379,
+    666
+   ],
+   "size": [
+    123,
+    216
+   ],
+   "pivot": [
+    415,
+    695
+   ],
+   "parent": "legB_thigh",
+   "z": 3
+  },
+  {
+   "name": "torso",
+   "file": "rom_inf_hastatus_se_ai_torso.png",
+   "offset": [
+    256,
+    252
+   ],
+   "size": [
+    281,
+    410
+   ],
+   "pivot": [
+    390,
+    560
+   ],
+   "parent": "root",
+   "z": 4
+  },
+  {
+   "name": "shield",
+   "file": "rom_inf_hastatus_se_ai_shield.png",
+   "offset": [
+    464,
+    256
+   ],
+   "size": [
+    171,
+    441
+   ],
+   "pivot": [
+    540,
+    470
+   ],
+   "parent": "torso",
+   "z": 5
+  },
+  {
+   "name": "head",
+   "file": "rom_inf_hastatus_se_ai_head.png",
+   "offset": [
+    279,
+    19
+   ],
+   "size": [
+    158,
+    283
+   ],
+   "pivot": [
+    370,
+    275
+   ],
+   "parent": "torso",
+   "z": 6
+  },
+  {
+   "name": "arm_upper",
+   "file": "rom_inf_hastatus_se_ai_arm_upper.png",
+   "offset": [
+    286,
+    414
+   ],
+   "size": [
+    77,
+    88
+   ],
+   "pivot": [
+    322,
+    415
+   ],
+   "parent": "torso",
+   "z": 7
+  },
+  {
+   "name": "arm_fore",
+   "file": "rom_inf_hastatus_se_ai_arm_fore.png",
+   "offset": [
+    299,
+    474
+   ],
+   "size": [
+    284,
+    167
+   ],
+   "pivot": [
+    325,
+    485
+   ],
+   "parent": "arm_upper",
+   "z": 8
+  }
+ ]
+}

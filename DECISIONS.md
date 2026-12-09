@@ -39,7 +39,7 @@ Last update: 2026-12-08. Do not silently convert an open question into an accept
 | O-012 | Is cross-platform bit-identical determinism required (e.g. for shared replays)? | Not for MVP; revisit with replay sharing |
 | O-013 | Data format: Godot `Resource` (.tres) vs JSON | Recommend typed `Resource` |
 | O-014 | Test framework: in-repo minimal runner vs GUT addon | Recommend in-repo runner first (no dependency) |
-| O-016 | Frame-by-frame sprite sheets vs 2D cut-out rig | Decide after first character in M1 |
+| O-016 | Frame-by-frame sprite sheets vs 2D cut-out rig | Art trial: AI reference + cut-out rig works. M1 bakes the rig into sprite sheets (cheap to draw many soldiers). Decide after Utku's iPhone review |
 | O-017 | Language of in-game text (Turkish, English, both) and localisation from day one? | Recommend English + Turkish string tables from M3 |
 
 ## Conflicts found and resolved (2026-12-08 review)

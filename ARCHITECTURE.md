@@ -32,24 +32,26 @@ Accepted decisions D-011/D-017 (2026-12-08): develop on **Godot 4.7.x stable** (
 
 Flow: Input → Command (orders) → Simulation (fixed ticks) → structured `BattleEvent`s → Presentation, UI and AAR.
 
-## 4. Godot structure (proposed; none exists yet)
+## 4. Godot structure (target; M1 created the parts marked ✓)
 ```text
 res://
-  project.godot
-  scenes/{boot,menu,battle,ui}/
+  project.godot                     ✓ landscape, canvas_items/expand, Compatibility
+  export_presets.cfg                ✓ Web preset, single-threaded
+  scenes/{boot,menu,battle,ui}/     ✓ battle/battle.tscn
   scripts/
     core/          # ids, constants, seeded RNG wrapper, event types
-    simulation/    # BattleState, Formation, rules — RefCounted, no Node
+    simulation/    # BattleState, Formation, rules — RefCounted, no Node   ✓ (movement/facing only)
     command/       # Order, WegoController, delay model
     ai/
-    presentation/  # FormationView, SoldierSprite, camera, ghost overlay
-    input/         # touch/mouse/keyboard → actions
-    ui/
+    presentation/  # FormationView, SoldierSprite, camera, ghost overlay   ✓ battle_controller, formation_view, unit_art, battle_camera
+    input/         # touch/mouse/keyboard → actions   ✓ touch_gestures
+    ui/            ✓ battle_hud
     aar/  learning/
     platform/
   data/{battles,units,terrain,tactics,history}/
   assets/          # layout and naming in ART_BIBLE.md
-  tests/{unit,simulation,integration}/
+  tests/{unit,simulation,integration}/   ✓ run_tests.gd + unit/
+  tools/           # dev-only scripts (.gdignore), e.g. tools/art/bake_rig.py   ✓
 ```
 Simulation classes extend `RefCounted`/`Resource`, not `Node`, so they run in headless tests and are independent of the scene tree. Keep autoloads to a minimum (e.g. one `GameSession` for scene flow and settings).
 
@@ -104,7 +106,7 @@ Scenario, unit and tactic data are data files versioned with the scenario. Forma
 - **Scenario tests:** frontal vs flank vs rear contact; restricted escape increases pressure; routed formations stop organised attacks; orders never act before delivery tick; phase transitions.
 - **AAR consistency:** AAR claims are derivable from the event log.
 - **Integration/manual:** touch input, UI layout on several aspect ratios, Web export smoke test, real iPhone Safari test.
-- **Runner:** tests must run headless (`godot --headless`) in CI later. Framework choice (small in-repo runner vs GUT addon) is open (O-014); recommendation: start with a minimal in-repo runner to avoid a dependency, revisit if tests grow.
+- **Runner:** in-repo minimal runner (M1): `godot --headless --path . -s tests/run_tests.gd` runs every `tests/unit/test_*.gd` and exits non-zero on failure. Framework choice stays open (O-014); revisit if tests grow. Run `godot --headless --path . --import` once on a fresh checkout first.
 - Tests prove software behaviour against the rules, not historical truth.
 
 ## 13. AI
