@@ -26,6 +26,7 @@ Cannae only, teaching double envelopment. Malazgirt, Agincourt and the wider cat
 3. Install Godot 4.7.x (standard, not .NET) from https://godotengine.org/download/ and open `project.godot`. Press Play; on desktop the mouse emulates touch, the wheel zooms.
 4. Tests: `godot --headless --path . --import` once, then `godot --headless --path . -s tests/run_tests.gd`.
 5. Web build: install the 4.7.x export templates, then `godot --headless --path . --export-release "Web" build/web/index.html`. Serve `build/web` over HTTPS (itch.io, D-019).
+6. Automatic Web build: `.github/workflows/web-pages.yml` imports, runs the headless tests and exports Web on every PR; pushes to `main` or the M1 branch also deploy to GitHub Pages (`https://nextlevelcorp.github.io/sandtable/`). Requires Settings → Pages → Source: GitHub Actions.
 
 ## Repository map
 - `CLAUDE.md` — persistent Claude Code instructions
