@@ -4,8 +4,9 @@ extends TestCase
 
 func _make_state() -> BattleState:
 	var s := BattleState.new()
+	s.bounds = Rect2(-2000, -2000, 4000, 4000)
 	s.add_formation(Formation.new(2, Formation.Side.ROME, &"rom_inf_hastatus", Vector2(0, 0), PI / 2.0))
-	s.add_formation(Formation.new(1, Formation.Side.CARTHAGE, &"car_inf_iberian", Vector2(100, 0), -PI / 2.0))
+	s.add_formation(Formation.new(1, Formation.Side.CARTHAGE, &"car_inf_iberian", Vector2(1000, 0), -PI / 2.0))
 	return s
 
 
@@ -55,7 +56,7 @@ func test_face_order_turns_at_turn_rate() -> void:
 	check_near(absf(angle_difference(f.facing, -PI / 2.0)), f.turn_rate * BattleState.TICK_SECONDS, 0.0001, "one tick of turning")
 	_run(s, 50)
 	check_near(f.facing, 0.0, 0.0001, "reaches requested facing")
-	check(f.position.is_equal_approx(Vector2(100, 0)), "turning in place does not move")
+	check(f.position.is_equal_approx(Vector2(1000, 0)), "turning in place does not move")
 
 
 func test_final_facing_after_move() -> void:

@@ -44,3 +44,22 @@ Same scenario/version, initial state, orders/timing, parameters and random seed 
 
 ## Calibration
 Expose gameplay parameters for tuning and document rationale. Qualitative tests may assert that rear threats are generally more dangerous than comparable frontal contact, restricted escape increases pressure, routed formations cease organised attacks, and orders cannot act before delivery. These are design expectations, not universal historical laws.
+
+## M2 implementation (2026-12-10)
+Code: `scripts/simulation/` (`BattleState`, `Formation`, `Order`, `Commander`, `BattleEvent`, `TacticalGeometry`, `SimParams`). Tests: `tests/unit/test_tactics.gd`, `tests/unit/test_battle_state.gd`. All numbers live in `SimParams` and are **untuned design values**, not historical facts.
+
+| Rule | How it works now |
+|---|---|
+| Tick | 0.1 s fixed tick. Order per tick: deliver orders → move → contacts → combat → encirclement → morale → conditions. |
+| Command delay | delivery = issue + 3 ticks + travel time of a messenger (150 units/s) from the formation's commander; 30 ticks if the side has no commander. Until delivery the old order continues. Routed formations ignore delivered orders. |
+| Contact | Footprints (oriented rectangles) within a 6-unit margin touch. The touched side is the face of the defender's rectangle that the attacker's centre lies furthest outside of: FRONT, FLANK or REAR. |
+| Combat | A formation strikes only an enemy touching its **front** (prefers its engage target). Loss per tick = base × strength × power × unit matchup × side multiplier (front 1.0, flank 1.6, rear 2.2) × (0.5 + 0.5 × cohesion) × disordered 0.6 × vs-routed 1.5 × seeded ±10 %. All losses of a tick are computed first, then applied (simultaneous). |
+| Morale | 0–100. Losses cost morale and cohesion. One-off shock when a flank (−8) or rear (−15) contact starts; ongoing −1.5/s per flank and −3/s per rear attacker. Out of contact: +1/s, +1.5/s more within 260 units of the commander. |
+| Encirclement | 8 escape directions, each checked at 70/105/140 units; blocked by the field edge or a fighting enemy's footprint grown by 26. ≤ 2 free directions = encircled. Proximity alone costs nothing; in contact, pressure grows once more than half the directions are blocked (up to −4/s). |
+| Conditions | morale < 45 → DISORDERED (recovers ≥ 50); < 20 → ROUTED (friends within 220 units lose 10 morale); routed with morale ≥ 40, no contact and no enemy within 300 → RALLIED (back to DISORDERED); strength ≤ 0.15 or leaving the field → DISPERSED. RETREATING (ordered) keeps facing and can still rout. |
+| Pursuit | An ENGAGE order on a routed enemy becomes pursuit: extra damage, but the pursuer loses 0.03 cohesion/s. |
+| Movement | Formations do not move through other (non-routed) footprints; a formation in contact is pinned and can only retreat. |
+
+Probe (seed 7, equal infantry, attacker touching the defender, no reinforcements): defender routs after ~11 s when hit in the rear, ~21 s on the flank, ~108 s frontally (both sides take losses). Use these only as a baseline for tuning in M3.
+
+Known simplifications: no terrain effects yet, no formation shape changes, cavalry has stats but no art; contact side uses the attacker's centre, so a long attacker overlapping two faces counts once; friendly formations can block each other.

@@ -29,8 +29,8 @@ Last update: 2026-12-08. Do not silently convert an open question into an accept
 |---|---|---|
 | O-002 | Camera angle, world scale, sprite scale | Decide from M1 prototype on iPhone |
 | O-003 | 4 vs 8 animation directions; E/W mirroring allowed? | Prototype 4, then evaluate |
-| O-004 | Simulation tick length and WEGO round window | Prototype in M2 |
-| O-005 | Command delay formula | Start simple (`SIM_MODEL.md`), tune |
+| O-004 | Simulation tick length and WEGO round window | M2 uses a 0.1 s tick; WEGO round window still open (M3) |
+| O-005 | Command delay formula | M2: base + messenger travel time from the commander (`SIM_MODEL.md`); tune in M3 |
 | O-006 | Cannae force composition and deployment | Historical source review |
 | O-007 | Scenario victory conditions | Proposal in `BATTLE_SPEC.md`; tune after playtest |
 | O-009 | Mobile and Steam pricing | Validate demand in M5 |

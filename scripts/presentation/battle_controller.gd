@@ -1,6 +1,8 @@
 class_name BattleController
 extends Node2D
-## M1 prototype battle scene: wires simulation, presentation, input and HUD.
+## Prototype battle scene (M1 input + M2 simulation): wires simulation, presentation, input and HUD.
+## Orders go through BattleState.issue_order, so they arrive after the messenger delay.
+## Sandbox: either side can be commanded (no AI and no WEGO phases until M3).
 ## The simulation advances in fixed ticks; rendering only interpolates (ARCHITECTURE.md §6).
 
 const MAP_SIZE := Vector2(2048, 1280)
@@ -9,7 +11,9 @@ const MIN_TOUCH_TARGET_PX := 44.0  ## Selection hit area grows to at least this 
 const RETREAT_DISTANCE := 120.0
 const MAX_TICKS_PER_FRAME := 5
 
-var state := BattleState.new()
+const SCENARIO_SEED := 216
+
+var state := BattleState.new(SCENARIO_SEED)
 var views: Dictionary = {}  # formation id -> FormationView
 var selected_id: int = -1
 
@@ -22,6 +26,9 @@ var _marker_layer: Node2D
 var _facing_drag_id: int = -1
 var _pan_drag_last: Vector2
 var _panning: bool = false
+var _paused: bool = false
+var _speed: float = 1.0
+var _commander_layer: Node2D
 
 
 func _ready() -> void:
@@ -68,10 +75,20 @@ func _spawn_demo_formations() -> void:
 	# Prototype layout only; not the Cannae deployment (BATTLE_SPEC.md, O-006).
 	var face_north := -PI / 2.0
 	var face_south := PI / 2.0
-	_add(Formation.new(1, Formation.Side.CARTHAGE, &"car_inf_iberian", Vector2(860, 860), face_north))
-	_add(Formation.new(2, Formation.Side.CARTHAGE, &"car_inf_iberian", Vector2(1040, 880), face_north))
-	_add(Formation.new(3, Formation.Side.ROME, &"rom_inf_hastatus", Vector2(900, 520), face_south))
-	_add(Formation.new(4, Formation.Side.ROME, &"rom_inf_hastatus", Vector2(1080, 520), face_south))
+	var inf := SimParams.Category.INFANTRY
+	var car := Formation.Side.CARTHAGE
+	var rome := Formation.Side.ROME
+	_add(Formation.create(1, car, &"car_inf_iberian", inf, Vector2(860, 860), face_north, state.params))
+	_add(Formation.create(2, car, &"car_inf_iberian", inf, Vector2(1040, 880), face_north, state.params))
+	_add(Formation.create(5, car, &"car_inf_iberian", inf, Vector2(1400, 760), face_north, state.params))
+	_add(Formation.create(3, rome, &"rom_inf_hastatus", inf, Vector2(900, 520), face_south, state.params))
+	_add(Formation.create(4, rome, &"rom_inf_hastatus", inf, Vector2(1080, 520), face_south, state.params))
+	state.add_commander(Commander.new(1, car, Vector2(960, 1060)))
+	state.add_commander(Commander.new(2, rome, Vector2(990, 330)))
+	_commander_layer = Node2D.new()
+	_commander_layer.z_index = 5
+	_commander_layer.draw.connect(_draw_commanders)
+	add_child(_commander_layer)
 
 
 func _add(formation: Formation) -> void:
@@ -83,7 +100,8 @@ func _add(formation: Formation) -> void:
 
 
 func _process(delta: float) -> void:
-	_accumulator += delta
+	if not _paused:
+		_accumulator += delta * _speed
 	var ticks := 0
 	while _accumulator >= BattleState.TICK_SECONDS and ticks < MAX_TICKS_PER_FRAME:
 		state.step()
@@ -96,14 +114,64 @@ func _process(delta: float) -> void:
 	var alpha := _accumulator / BattleState.TICK_SECONDS
 	for v: FormationView in views.values():
 		v.update_view(alpha, delta)
+	for f in state.formations:
+		var v := views[f.id] as FormationView
+		var o := state.pending_order_for(f.id)
+		v.has_pending = o != null and (o.type == Order.Type.MOVE or o.type == Order.Type.ENGAGE)
+		if v.has_pending:
+			v.pending_target = o.target_position if o.type == Order.Type.MOVE else state.get_formation(o.target_id).position
 	if selected_id >= 0:
-		_hud.set_selection(state.get_formation(selected_id))
+		_hud.set_selection(state.get_formation(selected_id), state.pending_order_for(selected_id), state.tick)
+		if not state.get_formation(selected_id).is_active():
+			_select(-1)
 	_camera.bottom_ui_px = _hud.bottom_ui_height()
 	var safe := _hud.safe_rect()
-	_hud.set_debug_text("FPS %d · zoom %.2f · tick %d\nview %dx%d · safe %d,%d %dx%d" % [
-		Engine.get_frames_per_second(), _camera.zoom.x, state.tick,
-		get_viewport_rect().size.x, get_viewport_rect().size.y,
-		safe.position.x, safe.position.y, safe.size.x, safe.size.y])
+	var lines: PackedStringArray = ["FPS %d · zoom %.2f · tick %d%s · seed %d · safe %d,%d %dx%d" % [
+		Engine.get_frames_per_second(), _camera.zoom.x, state.tick, " (durdu)" if _paused else "",
+		state.seed_value, safe.position.x, safe.position.y, safe.size.x, safe.size.y]]
+	var shown := 0
+	for i in range(state.events.size() - 1, -1, -1):
+		var e := state.events[i]
+		if e.type == BattleEvent.ORDER_ISSUED or e.type == BattleEvent.CONTACT_ENDED:
+			continue
+		lines.append(_describe_event(e))
+		shown += 1
+		if shown >= 5:
+			break
+	_hud.set_debug_text("\n".join(lines))
+	_commander_layer.queue_redraw()
+
+
+## Short Turkish line for the on-screen event list (debug view).
+func _describe_event(e: BattleEvent) -> String:
+	var t := "%.1fs" % (e.tick * BattleState.TICK_SECONDS)
+	match e.type:
+		BattleEvent.ORDER_RECEIVED:
+			return "%s  #%d emri aldı (%s)%s" % [t, e.a, e.data["type"], "" if e.data["obeyed"] else " — uymadı"]
+		BattleEvent.CONTACT_STARTED:
+			return "%s  temas #%d (%s) – #%d (%s)" % [t, e.a, e.data["side_a"], e.b, e.data["side_b"]]
+		BattleEvent.ENCIRCLEMENT_CHANGED:
+			return "%s  #%d %s (%d kaçış yönü)" % [t, e.a, "KUŞATILDI" if e.data["encircled"] else "kuşatmadan çıktı", e.data["free_sectors"]]
+		BattleEvent.CONDITION_CHANGED:
+			return "%s  #%d %s → %s" % [t, e.a, e.data["from"], e.data["to"]]
+		BattleEvent.ROUT_STARTED:
+			return "%s  #%d BOZGUN" % [t, e.a]
+		BattleEvent.RALLIED:
+			return "%s  #%d toparlandı" % [t, e.a]
+		BattleEvent.PURSUIT_STARTED:
+			return "%s  #%d #%d'yi takip ediyor" % [t, e.a, e.b]
+		BattleEvent.DISPERSED:
+			return "%s  #%d dağıldı (%s)" % [t, e.a, e.data["reason"]]
+	return "%s  %s" % [t, e.type]
+
+
+func _draw_commanders() -> void:
+	for c in state.commanders:
+		var col := FormationView.SIDE_COLORS[c.side]
+		_commander_layer.draw_circle(c.position, 14.0, Color(0, 0, 0, 0.6))
+		_commander_layer.draw_circle(c.position, 11.0, col)
+		_commander_layer.draw_arc(c.position, state.params.commander_radius, 0.0, TAU, 64, Color(col, 0.25), 2.0, true)
+		_commander_layer.draw_string(ThemeDB.fallback_font, c.position + Vector2(-5, 6), "K", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.BLACK)
 
 
 # --- Input interpretation -------------------------------------------------
@@ -134,10 +202,13 @@ func _on_tap(screen_pos: Vector2) -> void:
 	_hud.hide_context()
 	var world := _camera.screen_to_world(screen_pos)
 	var hit := _formation_at(world)
-	if hit >= 0:
+	var sel := state.get_formation(selected_id) if selected_id >= 0 else null
+	if hit >= 0 and sel != null and state.get_formation(hit).side != sel.side:
+		state.issue_order(Order.engage(selected_id, hit))  # Tap an enemy: attack it.
+	elif hit >= 0:
 		_select(hit if hit != selected_id else -1)
-	elif selected_id >= 0:
-		state.order_move(selected_id, _clamp_to_map(world))
+	elif sel != null:
+		state.issue_order(Order.move(selected_id, _clamp_to_map(world)))
 
 
 func _on_long_press(screen_pos: Vector2) -> void:
@@ -181,10 +252,13 @@ func _on_drag_ended(screen_pos: Vector2, start_pos: Vector2) -> void:
 		var f := state.get_formation(_facing_drag_id)
 		var start_world := _camera.screen_to_world(start_pos)
 		var angle := (_camera.screen_to_world(screen_pos) - start_world).angle()
-		if f.has_destination:
-			state.order_move(f.id, f.destination, angle)
+		var pending := state.pending_order_for(f.id)
+		if pending != null and pending.type == Order.Type.MOVE:
+			state.issue_order(Order.move(f.id, pending.target_position, angle))
+		elif f.has_destination and f.engage_target < 0:
+			state.issue_order(Order.move(f.id, f.destination, angle))
 		else:
-			state.order_face(f.id, angle)
+			state.issue_order(Order.face(f.id, angle))
 	if _facing_drag_id >= 0:
 		(views[_facing_drag_id] as FormationView).facing_preview_active = false
 	_facing_drag_id = -1
@@ -193,21 +267,31 @@ func _on_drag_ended(screen_pos: Vector2, start_pos: Vector2) -> void:
 
 func _near_destination(world: Vector2) -> bool:
 	var f := state.get_formation(selected_id)
-	if f == null or not f.has_destination:
+	if f == null:
 		return false
-	return world.distance_to(f.destination) <= MIN_TOUCH_TARGET_PX / _camera.zoom.x
+	var reach := MIN_TOUCH_TARGET_PX / _camera.zoom.x
+	var pending := state.pending_order_for(f.id)
+	if pending != null and pending.type == Order.Type.MOVE and world.distance_to(pending.target_position) <= reach:
+		return true
+	return f.has_destination and world.distance_to(f.destination) <= reach
 
 
 func _on_command(command: StringName) -> void:
+	match command:
+		&"pause":
+			_paused = not _paused
+			return
+		&"speed":
+			_speed = 2.0 if _speed == 1.0 else (4.0 if _speed == 2.0 else 1.0)
+			_hud.set_speed_label(_speed)
+			return
 	if selected_id < 0:
 		return
 	match command:
 		&"hold":
-			state.order_hold(selected_id)
+			state.issue_order(Order.hold(selected_id))
 		&"retreat":
-			state.order_retreat(selected_id, RETREAT_DISTANCE)
-		_:
-			(views[selected_id] as FormationView).play_action(command)
+			state.issue_order(Order.retreat(selected_id, RETREAT_DISTANCE))
 
 
 func _clamp_to_map(p: Vector2) -> Vector2:

@@ -29,6 +29,10 @@ var _soldier_layer: Node2D
 var _action: StringName = &""
 var _time: float = 0.0
 ## While the player drags to set facing: world start/end of the drag (presentation only).
+## Undelivered order shown as a hollow marker (set by the controller).
+var pending_target: Vector2
+var has_pending: bool = false
+var pending_ticks_left: int = 0
 var facing_preview_active: bool = false
 var facing_preview_from: Vector2
 var facing_preview_to: Vector2
@@ -97,31 +101,49 @@ func current_formation() -> Formation:
 
 
 func _apply(alpha: float) -> void:
+	if _curr.condition == Formation.Condition.DISPERSED:
+		visible = false
+		_overlay.visible = false
+		for s in _soldiers:
+			s.visible = false
+		return
 	position = _prev.position.lerp(_curr.position, alpha)
 	_facing = lerp_angle(_prev.facing, _curr.facing, alpha)
-	var moving := _curr.is_moving()
+	var routed := _curr.condition == Formation.Condition.ROUTED
 	var retreating := _curr.condition == Formation.Condition.RETREATING
+	var moving := _curr.is_moving() or routed
+	var fighting := _curr.attacking >= 0
 	var forward := Vector2.from_angle(_facing)
 	var right := forward.orthogonal()  # Frontage axis.
 	# Soldiers look toward facing; when retreating they turn their backs and walk away.
 	var look_x := forward.x * (-1.0 if retreating else 1.0)
-	var spacing := Vector2(footprint.x / files, footprint.y / ranks)
+	var spread := 1.6 if routed else (1.15 if _curr.condition == Formation.Condition.DISORDERED else 1.0)
+	var spacing := Vector2(footprint.x / files, footprint.y / ranks) * spread
+	# Presentation only: show fewer soldiers as strength falls (never affects the simulation).
+	var shown := ceili(_curr.strength * files * ranks)
 	var idx := 0
 	for r in ranks:
 		for c in files:
 			var s := _soldiers[idx]
+			s.visible = idx < shown
 			var along := (c - (files - 1) * 0.5) * spacing.x
 			var depth := ((ranks - 1) * 0.5 - r) * spacing.y
-			var jitter := Vector2(sin(idx * 12.9898) * 2.0, cos(idx * 78.233) * 2.0)
+			var j := 2.0 if not routed else 9.0
+			var jitter := Vector2(sin(idx * 12.9898) * j, cos(idx * 78.233) * j)
 			s.position = position + right * along + forward * depth + jitter
 			s.flip_h = look_x < -0.05
-			if _action == &"" or moving:
-				var want: StringName = &"walk" if moving else &"idle"
-				if s.animation != want:
+			var want: StringName = &"idle"
+			if moving:
+				want = &"walk"
+			elif fighting and r < 2:
+				want = &"attack"
+			if _action == &"" or moving or fighting:
+				if s.animation != want or (want == &"attack" and not s.is_playing()):
 					s.play(want)
-					s.frame = (idx * 3) % 8
+					if want != &"attack" or s.animation != want:
+						s.frame = (idx * 3) % 8
 			idx += 1
-	if moving:
+	if moving or fighting:
 		_action = &""
 	queue_redraw()
 	_overlay.queue_redraw()
@@ -146,8 +168,13 @@ func _draw() -> void:
 	var outline := corners.duplicate()
 	outline.append(corners[0])
 	draw_polyline(outline, Color(SIDE_OUTLINES[side], 0.8), 2.0, true)
+	# Order still travelling by messenger: hollow, dashed marker.
+	if has_pending:
+		var pl := pending_target - position
+		draw_dashed_line(Vector2.ZERO, pl, Color(1, 1, 1, 0.45), 2.0, 6.0)
+		draw_arc(pl, 9.0, 0.0, TAU, 20, Color(1, 1, 1, 0.8), 2.0, true)
 	# Destination marker.
-	if _curr.has_destination:
+	if _curr.has_destination and _curr.engage_target < 0:
 		var dest_local := _curr.destination - position
 		draw_dashed_line(Vector2.ZERO, dest_local, Color(1, 1, 1, 0.7), 2.0, 10.0)
 		draw_circle(dest_local, 7.0, Color(1, 1, 1, 0.8))
@@ -197,3 +224,34 @@ func _draw_overlay() -> void:
 		_overlay.draw_line(a, b, Color(1, 0.95, 0.55, 0.95), 5.0, true)
 		var side_v := dir.orthogonal() * 14.0
 		_overlay.draw_colored_polygon(PackedVector2Array([b + dir * 18.0, b + side_v, b - side_v]), Color(1, 0.95, 0.55, 0.95))
+	_draw_status()
+
+
+## Morale (top) and cohesion (bottom) bars plus a condition symbol, above the block.
+func _draw_status() -> void:
+	var top := Vector2(0, -footprint.length() * 0.5 - 30.0)
+	var w := 56.0
+	var origin := top - Vector2(w * 0.5, 0)
+	_overlay.draw_rect(Rect2(origin - Vector2(2, 2), Vector2(w + 4, 14)), Color(0, 0, 0, 0.55))
+	var m := clampf(_curr.morale / 100.0, 0.0, 1.0)
+	_overlay.draw_rect(Rect2(origin, Vector2(w * m, 6)), Color(1.0 - m, 0.35 + 0.55 * m, 0.2))
+	_overlay.draw_rect(Rect2(origin + Vector2(0, 7), Vector2(w * _curr.cohesion, 3)), Color(0.75, 0.8, 1.0))
+	var font := ThemeDB.fallback_font
+	var symbol := ""
+	var col := Color.WHITE
+	match _curr.condition:
+		Formation.Condition.DISORDERED:
+			symbol = "!"
+			col = Color(1, 0.85, 0.3)
+		Formation.Condition.RETREATING:
+			symbol = "<<"
+			col = Color(0.7, 0.85, 1)
+		Formation.Condition.ROUTED:
+			symbol = "X"
+			col = Color(1, 0.35, 0.3)
+	if _curr.encircled and symbol == "":
+		symbol = "O"
+		col = Color(1, 0.6, 0.3)
+	if symbol != "":
+		_overlay.draw_string_outline(font, origin + Vector2(w + 6, 11), symbol, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0, 0, 0, 0.8))
+		_overlay.draw_string(font, origin + Vector2(w + 6, 11), symbol, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, col)
