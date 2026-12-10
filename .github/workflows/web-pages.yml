@@ -75,6 +75,9 @@ jobs:
           test -s build/web/index.wasm
           ls -la build/web
 
+      - name: Replace stale PWA service worker with a self-removing one
+        run: cp tools/web/kill_service_worker.js build/web/index.service.worker.js
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

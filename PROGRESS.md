@@ -46,6 +46,7 @@
 - [x] Disordered, retreat, rout, rally, dispersal, pursuit, rout contagion.
 - [x] 26 headless tests pass (17 new scenario tests incl. a full deterministic battle and seed sensitivity).
 - [x] Debug view in the prototype: morale/cohesion bars, condition symbols, commander ranges, pending (undelivered) orders, event list, pause and 1x/2x/4x speed; tap an enemy to attack it. Browser smoke test: no errors.
+- [x] 2026-12-10: Home Screen app kept showing the old build. Cause: the PWA service worker (enabled in M1 for fullscreen) is cache-first. Fix: PWA export off, fullscreen via the `apple-mobile-web-app-capable` meta tag, and CI publishes a self-removing `index.service.worker.js` (`tools/web/kill_service_worker.js`) so devices drop the old cache. Verified in headless Chromium (old PWA build → new deploy → registrations 0, caches 0, new page loads). Browsers only re-check a service worker about once per 24 h, so a device may need a manual cache clear once.
 - [ ] Utku plays the sandbox on iPhone and gives feedback on readability and feel.
 - [ ] Parameter tuning against Cannae needs (M3).
 
