@@ -58,8 +58,8 @@ func _ready() -> void:
 
 	_camera = BattleCamera.new()
 	_camera.map_rect = Rect2(Vector2.ZERO, map_size)
-	_camera.position = Vector2(1024, 720)
-	_camera.zoom = Vector2(1.0, 1.0)
+	_camera.position = Vector2(900, 660)
+	_camera.zoom = Vector2(0.8, 0.8)
 	add_child(_camera)
 	_camera.make_current()
 
