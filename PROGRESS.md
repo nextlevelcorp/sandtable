@@ -1,10 +1,9 @@
 # Project Progress
 **Last update:** 2026-12-08  
-**Current milestone:** M1 done (2026-12-09). Next: M2 — Simulation core, starts only with Utku's approval.
+**Current milestone:** M2 — Simulation core (started 2026-12-10 with Utku's approval).
 
 ## Real repository state
 - M1 prototype on branch `claude/project-thread-d9krze` (PR pending review): Godot 4.7.2 project, placeholder art, touch controls, headless tests, Web export preset.
-- No combat, morale, WEGO or AI yet (M2/M3).
 - Documentation merged to `main` from PR #1 (starter pack) and PR #2 (M0 documentation pass).
 - `CODEX.md` does not exist.
 
@@ -40,10 +39,20 @@
 | 2026-12-09 | iPhone (model/iOS not recorded), Safari, GitHub Pages | PR #3 @ 64b5c39 | not measured | 60 | tap ✓ / drag not reported / long press ✓ / pinch ✓ (stops at max zoom 2.5) | Safari address + tab bar cover ~28% of height; side bars outside safe area | HUD panel covered a formation at the map's bottom edge → fixed: camera can scroll past the bottom by the panel height; max zoom 2.5 → 3.5; PWA enabled so "Add to Home Screen" opens fullscreen landscape. Retest needed. |
 | 2026-12-09 | same iPhone, Home Screen | d4b2af0 | ~7 s | — | tap select + tap move ✓; drag-to-turn not confirmed (no visual feedback while dragging → arrow preview added) | — | Soldiers readable when zoomed in. |
 
+## M2 checklist
+- [x] Simulation model: params, seeded RNG, event log, orders with messenger delay, commanders (`scripts/simulation/`).
+- [x] Front / flank / rear contact from footprint geometry.
+- [x] Combat, morale, cohesion; flank/rear shock and pressure; encirclement via escape directions.
+- [x] Disordered, retreat, rout, rally, dispersal, pursuit, rout contagion.
+- [x] 26 headless tests pass (17 new scenario tests incl. a full deterministic battle and seed sensitivity).
+- [x] Debug view in the prototype: morale/cohesion bars, condition symbols, commander ranges, pending (undelivered) orders, event list, pause and 1x/2x/4x speed; tap an enemy to attack it. Browser smoke test: no errors.
+- [x] 2026-12-10: Home Screen app kept showing the old build. Cause: the PWA service worker (enabled in M1 for fullscreen) is cache-first. Fix: PWA export off, fullscreen via the `apple-mobile-web-app-capable` meta tag, and CI publishes a self-removing `index.service.worker.js` (`tools/web/kill_service_worker.js`) so devices drop the old cache. Verified in headless Chromium (old PWA build → new deploy → registrations 0, caches 0, new page loads). Browsers only re-check a service worker about once per 24 h, so a device may need a manual cache clear once.
+- [ ] Utku plays the sandbox on iPhone and gives feedback on readability and feel.
+- [ ] Parameter tuning against Cannae needs (M3).
+
 ## Later milestones (none started)
 - [ ] Cannae historical source review completed.
 - [ ] Art prototype approved.
-- [ ] Simulation core implemented and tested.
 - [ ] Cannae vertical slice playable.
 - [ ] AAR and learning loop validated.
 

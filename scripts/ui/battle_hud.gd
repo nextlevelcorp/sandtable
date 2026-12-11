@@ -14,6 +14,7 @@ var _selection_label: Label
 var _debug_label: Label
 var _context: PanelContainer
 var _buttons: Array[Button] = []
+var _speed_button: Button
 
 
 func _ready() -> void:
@@ -29,14 +30,17 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 12)
 	_bottom.add_child(row)
 	_selection_label = Label.new()
-	_selection_label.custom_minimum_size = Vector2(220, 0)
+	_selection_label.custom_minimum_size = Vector2(330, 0)
 	_selection_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_selection_label.add_theme_font_size_override("font_size", 22)
+	_selection_label.add_theme_font_size_override("font_size", 18)
 	row.add_child(_selection_label)
-	for entry: Array in [[&"hold", "Dur"], [&"retreat", "Geri çekil"], [&"attack", "Saldırı"], [&"hit", "Darbe"], [&"victory", "Zafer"]]:
+	for entry: Array in [[&"hold", "Dur"], [&"retreat", "Geri çekil"]]:
 		var b := _make_button(entry[1], entry[0])
 		row.add_child(b)
 		_buttons.append(b)
+	row.add_child(_make_button("Duraklat", &"pause"))
+	_speed_button = _make_button("Hız 1x", &"speed")
+	row.add_child(_speed_button)
 
 	_debug_label = Label.new()
 	_debug_label.add_theme_font_size_override("font_size", 16)
@@ -50,7 +54,7 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	_context.add_child(col)
-	for entry: Array in [[&"hold", "Dur"], [&"retreat", "Geri çekil"], [&"attack", "Saldırı"]]:
+	for entry: Array in [[&"hold", "Dur"], [&"retreat", "Geri çekil"]]:
 		var b := _make_button(entry[1], entry[0])
 		b.pressed.connect(hide_context)
 		col.add_child(b)
@@ -62,7 +66,7 @@ func _ready() -> void:
 	_layout.call_deferred()
 
 
-func set_selection(formation: Formation) -> void:
+func set_selection(formation: Formation, pending: Order = null, tick: int = 0) -> void:
 	var has := formation != null
 	for b in _buttons:
 		b.disabled = not has
@@ -70,8 +74,22 @@ func set_selection(formation: Formation) -> void:
 		_selection_label.text = "Birlik seç"
 		return
 	var side_name := "Roma" if formation.side == Formation.Side.ROME else "Kartaca"
-	var state := "geri çekiliyor" if formation.condition == Formation.Condition.RETREATING else ("hareket" if formation.is_moving() else "hazır")
-	_selection_label.text = "%s piyadesi #%d\n%s" % [side_name, formation.id, state]
+	var state_names := ["düzenli", "düzensiz", "geri çekiliyor", "BOZGUN", "dağıldı"]
+	var state: String = state_names[formation.condition]
+	if formation.attacking >= 0:
+		state += " · çarpışıyor"
+	elif formation.is_moving():
+		state += " · hareket"
+	if formation.encircled:
+		state += " · kuşatıldı"
+	var line3 := "moral %d · düzen %d%% · güç %d%%" % [roundi(formation.morale), roundi(formation.cohesion * 100.0), roundi(formation.strength * 100.0)]
+	if pending != null:
+		line3 += "\nemir yolda: %.1f sn" % ((pending.delivery_tick - tick) * BattleState.TICK_SECONDS)
+	_selection_label.text = "%s piyadesi #%d · %s\n%s" % [side_name, formation.id, state, line3]
+
+
+func set_speed_label(speed: float) -> void:
+	_speed_button.text = "Hız %dx" % int(speed)
 
 
 func set_debug_text(text: String) -> void:
