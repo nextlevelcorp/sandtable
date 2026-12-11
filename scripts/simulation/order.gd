@@ -15,6 +15,7 @@ var distance: float = 0.0     ## RETREAT distance
 var issue_tick: int
 var delivery_tick: int
 var status: int = Status.PENDING
+var reason: String = ""       ## Why the issuer gave it (AI explanation, shown in the AAR).
 
 
 static func move(formation_id: int, target: Vector2, final_facing: float = NAN) -> Order:

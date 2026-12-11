@@ -46,6 +46,8 @@ Common order interface, obeys delay and phase rules, explainable priorities, no 
 ## Victory (proposal; O-007)
 Battle ends when one side's army morale collapses (a share of its formations routed/dispersed) or the round limit is reached. Win/lose evaluated from army morale and routed formations, not casualty count alone. Exact thresholds after playtest.
 
+M3 prototype values (`SimParams`, untuned): a side collapses when ≥ 60 % of its starting formations are routed or dispersed; if both collapse the battle is a draw; at the round limit (8 rounds of 20 s) the side with at least 1.25× the other's summed strength of fighting formations wins, otherwise a draw. Scenario data: `data/battles/cannae.json`; sources: `data/history/cannae_source_records.md`.
+
 ## Ghost Army
 Scenario-authored keyframes of the historical interpretation (formation positions/facings over the battle timeline), shown as a translucent overlay in the AAR next to the player's replay. Labelled as interpretation, with source references. Not used by the simulation.
 

@@ -50,6 +50,19 @@
 - [ ] Utku plays the sandbox on iPhone and gives feedback on readability and feel.
 - [ ] Parameter tuning against Cannae needs (M3).
 
+## M3 checklist (in progress, not accepted)
+- [x] WEGO round flow (`scripts/command/wego_controller.gd`): planning (time stands still) → commit → 20 s resolution → round review → next round / battle end. Orders in transit carry over.
+- [x] Victory rules (`victory_rules.gd`) and basic AI (`scripts/ai/simple_ai.gd`); both deterministic.
+- [x] Cannae scenario data and loader (`data/battles/cannae.json`, `scenario.gd`): 8 Roman vs 7 Carthaginian formations, commanders, orientation per Polybius. Values are gameplay abstraction.
+- [x] Play UI: phase indicator, "Emirleri ver" commit button, round summary, result screen with retry. Only Carthage formations can be commanded; drafts are marked as not yet delivered.
+- [x] Source records written (`data/history/cannae_source_records.md`), status **pending human review**.
+- [x] 50 headless tests pass, including a balance guard: a scripted pincer plan beats the AI, passive play and a frontal-only advance do not.
+- [x] Browser/headless smoke test: scene boots, a draft is committed and the round resolves with no script errors.
+- [ ] Cavalry art: **placeholder only** (infantry sprites reused at 1.3× scale, 5×2 soldiers). Real cavalry art is part of open O-011.
+- [ ] River is a visual placeholder on the west edge; it has no gameplay effect.
+- [ ] Touch playtest on iPhone and tuning from Utku's feedback; briefing screen (M4) not done.
+- [ ] Balance is first-pass: the AI only engages the nearest enemy, so it is weaker than a human; thresholds in O-007 untuned.
+
 ## Later milestones (none started)
 - [ ] Cannae historical source review completed.
 - [ ] Art prototype approved.

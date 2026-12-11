@@ -21,10 +21,20 @@ const UNIT_SHEETS: Dictionary = {
 	&"car_inf_iberian": "res://assets/_placeholder/characters/car/inf_iberian/car_inf_iberian_%s_se.png",
 }
 
+## No cavalry art exists yet (O-011): cavalry formations reuse the infantry sheets of their
+## faction at a larger scale until real sprites arrive. Placeholder only.
+const FALLBACK_SHEETS: Dictionary = {
+	&"rom_cav_equites": &"rom_inf_hastatus",
+	&"rom_cav_allied": &"rom_inf_hastatus",
+	&"car_cav_iberian_celtic": &"car_inf_iberian",
+	&"car_cav_numidian": &"car_inf_iberian",
+}
+
 static var _cache: Dictionary = {}
 
 
 static func sprite_frames(unit_type: StringName) -> SpriteFrames:
+	unit_type = FALLBACK_SHEETS.get(unit_type, unit_type)
 	if _cache.has(unit_type):
 		return _cache[unit_type]
 	var frames := SpriteFrames.new()

@@ -38,8 +38,9 @@ for _ in range(9000):
     base = img.getpixel((int(x), int(y)))
     c = tuple(int(np.clip(v + shade, 0, 255)) for v in base) + (90,)
     draw.line([(x, y), (x + length * np.cos(ang), y + length * np.sin(ang))], fill=c, width=2)
-# A river band along the top edge and a dirt track (generic placeholder, not a historical map).
-pts = [(x, 120 + 40 * np.sin(x / 300.0) + 20 * np.sin(x / 97.0)) for x in range(-20, W + 40, 20)]
+# A river band along the west edge (Cannae slice: river on the Roman right, Polybius 3.113-114;
+# generic placeholder, not a surveyed map) and a dirt track.
+pts = [(110 + 35 * np.sin(y / 260.0) + 18 * np.sin(y / 89.0), y) for y in range(-20, H + 40, 20)]
 draw.line(pts, fill=(196, 182, 130, 255), width=120, joint="curve")
 draw.line(pts, fill=(70, 104, 118, 255), width=80, joint="curve")
 draw.line([(x, y - 8) for x, y in pts], fill=(120, 150, 160, 120), width=20, joint="curve")

@@ -63,3 +63,9 @@ Code: `scripts/simulation/` (`BattleState`, `Formation`, `Order`, `Commander`, `
 Probe (seed 7, equal infantry, attacker touching the defender, no reinforcements): defender routs after ~11 s when hit in the rear, ~21 s on the flank, ~108 s frontally (both sides take losses). Use these only as a baseline for tuning in M3.
 
 Known simplifications: no terrain effects yet, no formation shape changes, cavalry has stats but no art; contact side uses the attacker's centre, so a long attacker overlapping two faces counts once; friendly formations can block each other.
+
+## M3 additions
+- WEGO: planning does not advance time; on commit the AI side drafts from the same state, then all drafts are issued on one tick in formation-id order; resolution runs 200 ticks (20 s); max 8 rounds. Orders still travelling keep travelling into the next round.
+- Victory: see `BATTLE_SPEC.md` (O-007, untuned).
+- AI (`SimpleAI`): retreat when strength < 0.3 and in contact; cavalry rides behind the nearest enemy then engages; other formations engage the nearest enemy. Every order carries a `reason` for the later AAR.
+- Balance check in `tests/unit/test_scenario.gd`: passive Carthage loses; a scripted pincer (centre advances then falls back, Libyans swing onto the Roman flanks, cavalry closes behind) wins; a frontal-only advance does not win.
