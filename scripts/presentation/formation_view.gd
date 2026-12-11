@@ -39,7 +39,7 @@ var facing_preview_to: Vector2
 var _overlay: Node2D  ## Drawn above soldiers: facing arrow, standard, selection.
 
 
-func setup(formation: Formation, soldier_layer: Node2D, soldier_count_files: int = 6, soldier_count_ranks: int = 4) -> void:
+func setup(formation: Formation, soldier_layer: Node2D, soldier_count_files: int = 6, soldier_count_ranks: int = 4, scale_mult: float = 1.0) -> void:
 	formation_id = formation.id
 	side = formation.side
 	footprint = formation.footprint
@@ -54,7 +54,7 @@ func setup(formation: Formation, soldier_layer: Node2D, soldier_count_files: int
 		s.sprite_frames = frames
 		s.centered = false
 		s.offset = -UnitArt.FEET
-		s.scale = Vector2.ONE * SOLDIER_SCALE
+		s.scale = Vector2.ONE * SOLDIER_SCALE * scale_mult
 		s.animation_finished.connect(_on_soldier_animation_finished.bind(s))
 		_soldier_layer.add_child(s)
 		s.play(&"idle")

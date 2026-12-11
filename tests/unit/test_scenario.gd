@@ -67,3 +67,38 @@ func test_cannae_ai_vs_ai_is_deterministic_and_finishes() -> void:
 		check(w.phase == WegoController.Phase.BATTLE_END, "battle ends")
 		results.append("%s|%s|%d|%s" % [sc.state.snapshot_text(), w.outcome.reason, w.outcome.winner, sc.state.event_log_text().sha256_text()])
 	check(results[0] == results[1], "identical runs give identical results")
+
+
+## Balance guard (not a historical claim): the scripted pincer plan must be able to win,
+## while doing nothing or only a frontal advance must not. Values are still untuned (M3).
+func _play(plans: Dictionary) -> WegoController:
+	var sc := Scenario.load_file(PATH)
+	var w := WegoController.new(sc.state)
+	while w.phase != WegoController.Phase.BATTLE_END:
+		if w.phase == WegoController.Phase.PLANNING:
+			for o: Order in plans.get(w.round_index, []):
+				w.plan_order(o)
+			w.commit([sc.ai_side])
+		w.resolve_round()
+		if w.phase == WegoController.Phase.ROUND_REVIEW:
+			w.next_round()
+	return w
+
+
+func test_passive_carthage_loses() -> void:
+	var w := _play({})
+	check(w.outcome.result == VictoryRules.Result.WINNER and w.outcome.winner == Formation.Side.ROME, "passive Carthage loses")
+
+
+func test_scripted_envelopment_wins_for_carthage() -> void:
+	var centre_forward: Array = [Order.engage(11, 1), Order.engage(12, 8),
+		Order.move(13, Vector2(710, 640)), Order.move(14, Vector2(830, 630)), Order.move(15, Vector2(950, 640))]
+	var w := _play({
+		1: centre_forward,
+		2: [Order.retreat(13, 140), Order.retreat(14, 140), Order.retreat(15, 140),
+			Order.move(16, Vector2(430, 600), -PI / 2.0), Order.move(17, Vector2(1190, 600), -PI / 2.0)],
+		3: [Order.engage(16, 2), Order.engage(17, 7), Order.engage(11, 2), Order.engage(12, 7)],
+	})
+	check(w.outcome.result == VictoryRules.Result.WINNER and w.outcome.winner == Formation.Side.CARTHAGE, "pincer plan wins: %s" % [w.outcome.broken_share])
+	var frontal := _play({1: centre_forward})
+	check(frontal.outcome.winner != Formation.Side.CARTHAGE, "frontal advance alone does not win")

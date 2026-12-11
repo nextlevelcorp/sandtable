@@ -29,10 +29,10 @@ Last update: 2026-12-08. Do not silently convert an open question into an accept
 |---|---|---|
 | O-002 | Camera angle, world scale, sprite scale | Decide from M1 prototype on iPhone |
 | O-003 | 4 vs 8 animation directions; E/W mirroring allowed? | Prototype 4, then evaluate |
-| O-004 | Simulation tick length and WEGO round window | M2 uses a 0.1 s tick; WEGO round window still open (M3) |
+| O-004 | Simulation tick length and WEGO round window | 0.1 s tick; M3 prototype uses a 20 s resolution window (200 ticks) and 8 rounds; to be confirmed by playtest |
 | O-005 | Command delay formula | M2: base + messenger travel time from the commander (`SIM_MODEL.md`); tune in M3 |
 | O-006 | Cannae force composition and deployment | Historical source review |
-| O-007 | Scenario victory conditions | Proposal in `BATTLE_SPEC.md`; tune after playtest |
+| O-007 | Scenario victory conditions | Implemented as proposal (collapse at ≥60 % routed/dispersed formations; at round 8 strength ratio ≥1.25 wins, else draw); tune after playtest |
 | O-009 | Mobile and Steam pricing | Validate demand in M5 |
 | O-010 | Replay/save depth in MVP | Keep minimal until core loop validates |
 | O-011 | Who produces art (Utku with image tools, freelance painter, mix) and budget | Still open; needed before M1 art track |
