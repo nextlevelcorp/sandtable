@@ -1,0 +1,36 @@
+{
+  "id": "cannae_216bce",
+  "title": "Cannae (216 BCE) - vertical slice",
+  "status": "DESIGN - sources recorded in data/history/cannae_source_records.md, human review pending",
+  "seed": 216,
+  "player_side": "CARTHAGE",
+  "ai_side": "ROME",
+  "bounds": [0, 0, 2048, 1280],
+  "notes": [
+    "GAMEPLAY ABSTRACTION: formations are blocks, not unit rosters. Counts, positions and powers are design values for a small, readable slice, not historical figures.",
+    "Orientation follows Polybius 3.113-114: Romans face south, Carthaginians face north, the river lies on the Roman right (west on this map).",
+    "Power values compress the historical size gap (Polybius: ~80,000 Roman foot vs not more than ~40,000 Carthaginian foot; ~6,000 Roman vs ~10,000 Carthaginian horse) so that the scenario stays playable. Tune in M3."
+  ],
+  "commanders": [
+    {"id": 1, "side": "CARTHAGE", "name": "Hannibal (centre)", "position": [830, 880]},
+    {"id": 2, "side": "ROME", "name": "Roman right (Aemilius)", "position": [420, 400]},
+    {"id": 3, "side": "ROME", "name": "Roman left (Terentius)", "position": [1180, 400]}
+  ],
+  "formations": [
+    {"id": 1, "side": "ROME", "label": "Roman horse (right, river side)", "unit_type": "rom_cav_equites", "category": "CAVALRY", "position": [330, 470], "facing_deg": 90, "power": 0.8, "commander": 2},
+    {"id": 2, "side": "ROME", "label": "Roman foot 1", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [470, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 2},
+    {"id": 3, "side": "ROME", "label": "Roman foot 2", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [590, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 2},
+    {"id": 4, "side": "ROME", "label": "Roman foot 3", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [710, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 2},
+    {"id": 5, "side": "ROME", "label": "Roman foot 4", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [830, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 3},
+    {"id": 6, "side": "ROME", "label": "Roman foot 5", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [950, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 3},
+    {"id": 7, "side": "ROME", "label": "Roman foot 6", "unit_type": "rom_inf_hastatus", "category": "INFANTRY", "position": [1070, 500], "facing_deg": 90, "footprint": [88, 52], "power": 1.0, "commander": 3},
+    {"id": 8, "side": "ROME", "label": "Allied horse (left)", "unit_type": "rom_cav_allied", "category": "CAVALRY", "position": [1250, 470], "facing_deg": 90, "power": 0.8, "commander": 3},
+    {"id": 11, "side": "CARTHAGE", "label": "Iberian and Celtic horse (left)", "unit_type": "car_cav_iberian_celtic", "category": "CAVALRY", "position": [330, 820], "facing_deg": -90, "power": 1.3, "commander": 1},
+    {"id": 12, "side": "CARTHAGE", "label": "Numidian horse (right)", "unit_type": "car_cav_numidian", "category": "CAVALRY", "position": [1250, 830], "facing_deg": -90, "power": 1.2, "commander": 1},
+    {"id": 13, "side": "CARTHAGE", "label": "Iberian and Celtic foot (centre 1)", "unit_type": "car_inf_iberian", "category": "INFANTRY", "position": [710, 730], "facing_deg": -90, "power": 0.8, "commander": 1},
+    {"id": 14, "side": "CARTHAGE", "label": "Iberian and Celtic foot (centre 2)", "unit_type": "car_inf_iberian", "category": "INFANTRY", "position": [830, 720], "facing_deg": -90, "power": 0.8, "commander": 1},
+    {"id": 15, "side": "CARTHAGE", "label": "Iberian and Celtic foot (centre 3)", "unit_type": "car_inf_iberian", "category": "INFANTRY", "position": [950, 730], "facing_deg": -90, "power": 0.8, "commander": 1},
+    {"id": 16, "side": "CARTHAGE", "label": "Libyan foot (left)", "unit_type": "car_inf_iberian", "category": "INFANTRY", "position": [530, 800], "facing_deg": -90, "power": 0.9, "commander": 1},
+    {"id": 17, "side": "CARTHAGE", "label": "Libyan foot (right)", "unit_type": "car_inf_iberian", "category": "INFANTRY", "position": [1130, 800], "facing_deg": -90, "power": 0.9, "commander": 1}
+  ]
+}
