@@ -55,6 +55,14 @@ var retreat_speed_mult: float = 0.75
 var rout_speed_mult: float = 1.2
 var dispersed_strength: float = 0.15     ## below this the formation dissolves
 
+# --- Victory (proposal O-007, to be tuned) ------------------------------------
+var collapse_share: float = 0.6          ## side loses when this share of its formations is routed/dispersed
+var decisive_strength_ratio: float = 1.25 ## at the round limit, a side wins if its fighting strength is this many times the other's
+
+# --- WEGO round --------------------------------------------------------------
+var round_ticks: int = 200               ## resolution window (20 s of battle time); open decision O-004
+var max_rounds: int = 8
+
 # --- Command delay -------------------------------------------------------------
 var order_base_delay_ticks: int = 3
 var messenger_speed: float = 150.0       ## world units per second
